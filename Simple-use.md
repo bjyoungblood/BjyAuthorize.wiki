@@ -53,6 +53,8 @@ Finally I used the **view helper**, provided by BjyAuthorize, to grant the requi
 
 So now if an admin is logged in he will see all the menu options, an affiliate only option 2 and 3 and the guest the 3rd option.
 
+### Disabling the page content associated to a route:
+
 Obviously the above only disables the navigation and if someone knows the actual URL they can still access the information. BjyAuthorize has a useful thing called a 'guard'. As each of my controllers are specific to a specific user role, I simply used the guards to control access to the actual pages. 
 
 This is my guard:
