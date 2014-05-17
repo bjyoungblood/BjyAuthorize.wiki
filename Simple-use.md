@@ -37,7 +37,8 @@ Then, under 'rule providers' I setup the following. Notice how I have included t
             ),
         ),`
 
-Finally I added some php to my view to grant the required access:
+
+Finally I used the view helper in my view to grant the required access:
 
     `<ul>
 	<?php if ($this->isAllowed( 'menu', 'menu_menu1’ )) { ?>
