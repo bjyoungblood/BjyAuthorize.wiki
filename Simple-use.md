@@ -4,30 +4,27 @@ I decided to use BjyAuthorize/ZfcUser as a way to control access to certain page
 
 My view consisted of three menu options:
 
-`<ul>`
-
-    `<li>Menu 1</li>`
-
-    `<li>Menu 2</li>`
-
-    `<ii>Menu 3</li>`
-`</ul>`
+    <ul>
+        <li>Menu 1</li>
+        <li>Menu 2</li>
+        <ii>Menu 3</li>
+    </ul>
 
 The admin can see all three menus, the affiliate menu 2 / 3, and the guest menu 3 only.
 
 To get this to work I setup a resource in the config/autoload/bjyauthorize.global.php file.
 
-        `'resource_providers' => array(
+        'resource_providers' => array(
             'BjyAuthorize\Provider\Resource\Config' => array(
                 'menu' => array(),
             ),
-        ),`
+        ),
 
-I called the resource 'menu' as it was specific to the menu items in my view.
+I name the resource '**menu**' as it was specific to the menu items in my view.
 
 Then, under 'rule providers' I setup the following. Notice how I have included the 'menu' resource from above:
 
-       `'rule_providers' => array(
+       'rule_providers' => array(
             'BjyAuthorize\Provider\Rule\Config' => array(
                 'allow' => array(
                     array( array( 'administration' ), 'menu', array( 'menu_menu1 ) ),
@@ -35,12 +32,12 @@ Then, under 'rule providers' I setup the following. Notice how I have included t
                     array( array( ‘administration’,’affiliate’,’guest’ ), 'menu', array( 'menu_menu3’ ) ),
                 ),
             ),
-        ),`
+        ),
 
 
-Finally I used the view helper in my view to grant the required access:
+Finally I used the **view helper**, provided by BjyAuthorize, to grant the required access:
 
-    `<ul>
+    <ul>
 	<?php if ($this->isAllowed( 'menu', 'menu_menu1’ )) { ?>
     		<li>Menu 1</li>
 	<?php } ?>
@@ -52,7 +49,7 @@ Finally I used the view helper in my view to grant the required access:
 	<?php if ($this->isAllowed( 'menu', ‘menu’_menu2 )) { ?>
     		<li>Menu 3</li>
 	<?php } ?>
-</ul>`
+    </ul>
 
 So now if an admin is logged in he will see all the menu options, an affiliate only option 2 and 3 and the guest the 3rd option.
 
@@ -60,12 +57,13 @@ Obviously the above only disables the navigation and if someone knows the actual
 
 This is my guard:
 
-`'guards' => array(`
-            `'BjyAuthorize\Guard\Controller' => array(`
-                `array('controller' => 'zfcuser', 'roles' => array()),`
-                `array('controller' => array('Module\Controller\Menu1Controller'), 'roles' => array('admin')),`
-                `array('controller' => array('Module\Controller\Menu2Controller'), 'roles' => array('admin','affiliate')),`
-                `array('controller' => array('Module\Controller\Menu1Controller'), 'roles' => array('admin','affiliate','guest')),`
-            `),`
+    'guards' => array(
+        'BjyAuthorize\Guard\Controller' => array(
+            array('controller' => 'zfcuser', 'roles' => array()),
+            
+            array('controller' => array('Module\Controller\Menu1Controller'), 'roles' => array('admin')),
+            array('controller' => array('Module\Controller\Menu2Controller'), 'roles' => array('admin','affiliate')),
+        array('controller' => array('Module\Controller\Menu1Controller'), 'roles' => array('admin','affiliate','guest')),
+    ),
 
-I hope this helps!
+I hope the above is useful, please message me if you need further explaining.
