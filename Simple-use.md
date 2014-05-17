@@ -40,44 +40,15 @@ Then, under 'rule providers' I setup the following. Notice how I have included t
 Finally I added some php to my view to grant the required access:
 
     `<ul>
-	<?php
-	    $IS_ALLOWED_GLOBAL = false; //Set this to true to disable BjyAuthorize (useful when bug testing)
-
-            if (method_exists($this,'isAllowed')) {
-                $isAllowedMethod = true;
-                $isAllowed = $this->isAllowed( 'menu', 'menu_menu1’ );
-            }  else {
-               $isAllowedMethod = false;
-               $isAllowed = $IS_ALLOWED_GLOBAL;
-                }
-	?>
-	
-	<?php if (isAllowed) { ?>
+	<?php if ($this->isAllowed( 'menu', 'menu_menu1’ )) { ?>
     		<li>Menu 1</li>
 	<?php } ?>
 
-
-      <?php
-          if ($isAllowedMethod) {
-              $isAllowed = $this->isAllowed( 'menu', ‘menu’_menu2 );
-          } else {
-              $isAllowed = $IS_ALLOWED_GLOBAL;
-          } 
-      ?>
-
-	<?php if (isAllowed) { ?>
+	<?php if ($this->isAllowed( 'menu', ‘menu’_menu2 )) { ?>
     		<li>Menu 2</li>
 	<?php } ?>
 
-	<?php
-            if ($isAllowedMethod) {
-                $isAllowed = $this->isAllowed( 'menu', ‘menu’_menu2 );
-            } else {
-                $isAllowed = $IS_ALLOWED_GLOBAL;
-            } 
-	?>
-
-	<?php if (isAllowed) { ?>
+	<?php if ($this->isAllowed( 'menu', ‘menu’_menu2 )) { ?>
     		<li>Menu 3</li>
 	<?php } ?>
 </ul>`
